@@ -1,0 +1,313 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|c:\\users\\user\\desktop\\vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\models\\loginrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\models\\loginrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\ReportsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Controllers\\ReportsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\PhoneReportsView.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Views\\Home\\PhoneReportsView.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Models\\Phone.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Models\\Phone.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\DeviceController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Controllers\\DeviceController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Shared\\_Layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Views\\Shared\\_Layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Models\\PhoneNumberReservationRepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Models\\PhoneNumberReservationRepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\ReservationController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Controllers\\ReservationController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\ClientsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Controllers\\ClientsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\ReservationView.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Views\\Home\\ReservationView.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\PhoneView.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Views\\Home\\PhoneView.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\Index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Views\\Home\\Index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\ClientView.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Views\\Home\\ClientView.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\ClientTypesView.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Views\\Home\\ClientTypesView.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\AuthController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Controllers\\AuthController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Auth\\Login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Views\\Auth\\Login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Models\\PhoneRepositoryDb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Models\\PhoneRepositoryDb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\PhoneController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{924DDFAF-E9E4-48C2-98AD-F725843B1F80}|task5_vanrise\\task5_vanrise.csproj|solutionrelative:task5_vanrise\\Controllers\\PhoneController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 185,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 14,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ReportsController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\ReportsController.cs",
+              "RelativeDocumentMoniker": "task5_vanrise\\Controllers\\ReportsController.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\ReportsController.cs",
+              "RelativeToolTip": "task5_vanrise\\Controllers\\ReportsController.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAFEAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-10T19:14:30.722Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PhoneReportsView.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\PhoneReportsView.cshtml",
+              "RelativeDocumentMoniker": "task5_vanrise\\Views\\Home\\PhoneReportsView.cshtml",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\PhoneReportsView.cshtml",
+              "RelativeToolTip": "task5_vanrise\\Views\\Home\\PhoneReportsView.cshtml",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAAAHAAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T18:35:13.842Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Phone.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Models\\Phone.cs",
+              "RelativeDocumentMoniker": "task5_vanrise\\Models\\Phone.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Models\\Phone.cs",
+              "RelativeToolTip": "task5_vanrise\\Models\\Phone.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-10T17:08:17.635Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DeviceController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\DeviceController.cs",
+              "RelativeDocumentMoniker": "task5_vanrise\\Controllers\\DeviceController.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\DeviceController.cs",
+              "RelativeToolTip": "task5_vanrise\\Controllers\\DeviceController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-10T16:29:55.359Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "task5_vanrise\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "task5_vanrise\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAA0AAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-08T15:18:28.643Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PhoneNumberReservationRepository.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Models\\PhoneNumberReservationRepository.cs",
+              "RelativeDocumentMoniker": "task5_vanrise\\Models\\PhoneNumberReservationRepository.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Models\\PhoneNumberReservationRepository.cs",
+              "RelativeToolTip": "task5_vanrise\\Models\\PhoneNumberReservationRepository.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAzwHIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-08T14:27:43.164Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ReservationController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\ReservationController.cs",
+              "RelativeDocumentMoniker": "task5_vanrise\\Controllers\\ReservationController.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\ReservationController.cs",
+              "RelativeToolTip": "task5_vanrise\\Controllers\\ReservationController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAzwC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-08T14:27:15.799Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ClientsController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\ClientsController.cs",
+              "RelativeDocumentMoniker": "task5_vanrise\\Controllers\\ClientsController.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\ClientsController.cs",
+              "RelativeToolTip": "task5_vanrise\\Controllers\\ClientsController.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAAAsAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-08T14:16:53.564Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ReservationView.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\ReservationView.cshtml",
+              "RelativeDocumentMoniker": "task5_vanrise\\Views\\Home\\ReservationView.cshtml",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\ReservationView.cshtml",
+              "RelativeToolTip": "task5_vanrise\\Views\\Home\\ReservationView.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-07T07:00:50.099Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "PhoneView.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\PhoneView.cshtml",
+              "RelativeDocumentMoniker": "task5_vanrise\\Views\\Home\\PhoneView.cshtml",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\PhoneView.cshtml",
+              "RelativeToolTip": "task5_vanrise\\Views\\Home\\PhoneView.cshtml",
+              "ViewState": "AgIAAJgAAAAAAAAAAAAAAA8AAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-07T07:00:48.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "task5_vanrise\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "task5_vanrise\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAADcAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-07T07:00:46.127Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ClientView.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\ClientView.cshtml",
+              "RelativeDocumentMoniker": "task5_vanrise\\Views\\Home\\ClientView.cshtml",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\ClientView.cshtml",
+              "RelativeToolTip": "task5_vanrise\\Views\\Home\\ClientView.cshtml",
+              "ViewState": "AgIAAN4AAAAAAAAAAAAAAO4AAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-07T07:00:43.977Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ClientTypesView.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\ClientTypesView.cshtml",
+              "RelativeDocumentMoniker": "task5_vanrise\\Views\\Home\\ClientTypesView.cshtml",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Home\\ClientTypesView.cshtml",
+              "RelativeToolTip": "task5_vanrise\\Views\\Home\\ClientTypesView.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAADgAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-07T07:00:40.944Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "LoginRepository.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Models\\LoginRepository.cs",
+              "RelativeDocumentMoniker": "task5_vanrise\\Models\\LoginRepository.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Models\\LoginRepository.cs",
+              "RelativeToolTip": "task5_vanrise\\Models\\LoginRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-05T21:56:30.735Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "task5_vanrise\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "task5_vanrise\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAADUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-05T21:56:25.926Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Auth\\Login.cshtml",
+              "RelativeDocumentMoniker": "task5_vanrise\\Views\\Auth\\Login.cshtml",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Views\\Auth\\Login.cshtml",
+              "RelativeToolTip": "task5_vanrise\\Views\\Auth\\Login.cshtml",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAAABAAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-05T21:56:20.612Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "PhoneRepositoryDb.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Models\\PhoneRepositoryDb.cs",
+              "RelativeDocumentMoniker": "task5_vanrise\\Models\\PhoneRepositoryDb.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Models\\PhoneRepositoryDb.cs",
+              "RelativeToolTip": "task5_vanrise\\Models\\PhoneRepositoryDb.cs",
+              "ViewState": "AgIAAFYAAAAAAAAAAADwv14AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-05T21:46:11.099Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "PhoneController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\PhoneController.cs",
+              "RelativeDocumentMoniker": "task5_vanrise\\Controllers\\PhoneController.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Vanrise_internship\\vanraise_intern_v2\\task5_vanrise\\task5_vanrise\\task5_vanrise\\Controllers\\PhoneController.cs",
+              "RelativeToolTip": "task5_vanrise\\Controllers\\PhoneController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAFIAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-05T21:44:01.913Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

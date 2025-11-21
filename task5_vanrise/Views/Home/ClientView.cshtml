@@ -1,0 +1,454 @@
+﻿<!DOCTYPE html>
+<html lang="en" ng-app="clientApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Client Management</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-bootstrap/0.14.3/ui-bootstrap-tpls.min.js"></script>
+
+    <style>
+        body {
+            padding: 30px;
+        }
+
+        .modal-body input, .modal-body select {
+            margin-bottom: 10px;
+        }
+
+        table th, table td {
+            text-align: center;
+        }
+
+        .search-box {
+            margin-bottom: 15px;
+        }
+
+        /* Styles for validation messages */
+        .ng-submitted .ng-invalid, .ng-submitted input.ng-invalid, .ng-submitted select.ng-invalid {
+            border-color: #a94442 !important;
+            box-shadow: inset 0 1px 1px rgba(0,0,0,.075),0 0 6px #ce8483 !important;
+        }
+
+        .help-block {
+            color: #a94442;
+            display: block;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body ng-controller="ClientsCtrl">
+    <div class="container">
+        <h2 class="text-center">Client Management</h2>
+
+        <div class="row search-box">
+            <div class="col-sm-4">
+                <input type="text" class="form-control" placeholder="Search by name..." ng-model="searchText">
+            </div>
+            <div class="col-sm-3">
+                <client-type-selector selected-id="searchType" on-ready="clientTypeSelector = api"></client-type-selector>
+            </div>
+            <div class="col-sm-2">
+                <button class="btn btn-primary" ng-click="FilterClients()">Search</button>
+            </div>
+            <div class="col-sm-3">
+                <button class="btn btn-primary" ng-click="openModal('add')">Add Client</button>
+            </div>
+        </div>
+
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Birth Date</th>
+                    <th>Action</th>
+                    <th>Reservation Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="c in clients">
+                    <td>{{c.Id}}</td>
+                    <td>{{c.Name}}</td>
+                    <td>{{c.Type === 0 ? 'Individual' : 'Organization'}}</td>
+                    <td>{{c.BirthDate | date:'yyyy-MM-dd'}}</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" ng-click="openModal('edit', c)">Edit</button>
+                        <button class="btn btn-sm btn-danger" ng-click="deleteClient(c.Id)">Delete</button>
+                    </td>
+                    <td>
+                        <button class="btn btn-success btn-sm" ng-click="openReserveModal(c)">Reserve Phone</button>
+
+                        <button class="btn btn-warning btn-sm"
+                                ng-if="hasActiveReservation(c.Id)"
+                                ng-click="openUnreserveModal(c)">
+                            Unreserve Phone
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script type="text/ng-template" id="clientModal.html">
+        <div class="modal-header">
+            <h3 class="modal-title">{{mode === 'add' ? 'Add Client' : 'Edit Client'}}</h3>
+        </div>
+        <form name="clientForm" novalidate ng-submit="save()">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="form-control" name="clientName" ng-model="client.Name" placeholder="Client name" required>
+                    <span ng-show="clientForm.$submitted && clientForm.clientName.$error.required" class="help-block">Client Name is required.</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Type</label>
+                    <select class="form-control" name="clientType" ng-model="client.Type" required ng-change="onTypeChange()">
+                        <option value="">-- Select Type --</option>
+                        <option value="0">Individual</option>
+                        <option value="1">Organization</option>
+                    </select>
+                    <span ng-show="clientForm.$submitted && clientForm.clientType.$error.required" class="help-block">Client Type is required.</span>
+                </div>
+
+                <div ng-if="client.Type == 0" class="form-group">
+                    <label>Birth Date</label>
+                    <input type="date" class="form-control"
+                           name="birthDate"
+                           ng-model="client.BirthDate"
+                           ng-model-options="{ timezone: 'UTC' }"
+                           required>
+                    <span ng-show="clientForm.$submitted && clientForm.birthDate.$error.required" class="help-block">Birth Date is required for Individuals.</span>
+                    <span ng-show="clientForm.$submitted && clientForm.birthDate.$error.ageInvalid" class="help-block">Client must be 18 years or older.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="submit">{{mode === 'add' ? 'Add' : 'Save'}}</button>
+                <button class="btn btn-default" type="button" ng-click="cancel()">Cancel</button>
+            </div>
+        </form>
+    </script>
+
+    <script type="text/ng-template" id="reserveModal.html">
+        <div class="modal-header">
+            <h3 class="modal-title">Reserve Phone for {{client.Name}}</h3>
+        </div>
+        <div class="modal-body">
+            <form name="reserveForm">
+                <div class="form-group">
+                    <label for="phoneSelect">Choose Phone</label>
+                    <select required id="phoneSelect" class="form-control" ng-model="reservation.PhoneId"
+                            ng-options="p.Id as p.Number for p in phones" name="phoneSelect">
+                        <option value="">-- Select Phone --</option>
+                    </select>
+                    <span ng-show="reserveForm.$submitted && reserveForm.phoneSelect.$error.required" class="help-block">A phone number must be selected.</span>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" type="button" ng-click="reserve()">Reserve</button>
+            <button class="btn btn-warning" type="button" ng-click="cancel()">Cancel</button>
+        </div>
+    </script>
+
+    <script type="text/ng-template" id="unreserveModal.html">
+        <div class="modal-header"><h3 class="modal-title">Unreserve Phone for {{client.Name}}</h3></div>
+        <div class="modal-body">
+            <label>Active Reservations</label>
+            <select class="form-control" ng-model="reservation.Id"
+                    ng-options="r.Id as r.Phone for r in activeReservations">
+                <option value="">-- Select --</option>
+            </select>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-warning" ng-click="unreserve()">Unreserve</button>
+            <button class="btn btn-default" ng-click="cancel()">Cancel</button>
+        </div>
+    </script>
+
+    <script>
+        angular.module('clientApp', ['ui.bootstrap'])
+
+            // Main Controller
+            .controller('ClientsCtrl', ['$scope', '$http', '$uibModal',
+                function ($scope, $http, $uibModal) {
+                    $scope.clients = [];
+                    $scope.reservations = [];
+
+                    function loadClients() {
+                        $http.get('/api/clients/clients').then(function (res) {
+                            $scope.clients = res.data;
+                        });
+                    }
+
+                    function loadReservations() {
+                        $http.get('/api/phonenumberreservations').then(res => {
+                            $scope.reservations = res.data.map(r => ({
+                                Id: r.Id,
+                                ClientId: r.ClientId,
+                                PhoneNumberId: r.PhoneNumberId,
+                                Phone: r.Phone,
+                                BED: new Date(r.BED),
+                                EED: r.EED ? new Date(r.EED) : null
+                            }));
+                        });
+                    }
+
+                    loadClients();
+                    loadReservations();
+
+                    $scope.hasActiveReservation = function (clientId) {
+                        return $scope.reservations.some(r => r.ClientId === clientId && !r.EED);
+                    };
+
+                    $scope.openModal = function (mode, client) {
+                        var modalInstance = $uibModal.open({
+                            templateUrl: 'clientModal.html',
+                            controller: 'ModalInstanceCtrl',
+                            resolve: {
+                                mode: () => mode,
+                                // Default to Type 0 (Individual) for new clients if not set
+                                client: () => angular.copy(client || { Name: '', Type: '', BirthDate: null })
+                            }
+                        });
+
+                        modalInstance.result.then(result => {
+                            if (mode === 'add') {
+                                $http.post('/api/clients/add', result).then(res => {
+                                    $scope.clients.push(res.data);
+                                });
+                            } else if (mode === 'edit') {
+                                $http.put('/api/clients/' + result.Id, result).then(() => {
+                                    // Use angular.extend or Object.assign for clean update
+                                    Object.assign($scope.clients.find(x => x.Id === result.Id), result);
+                                });
+                            }
+                        });
+                    };
+
+                    $scope.deleteClient = function (id) {
+                        $http.delete('/api/clients/' + id).then(() => {
+                            $scope.clients = $scope.clients.filter(c => c.Id !== id);
+                            loadReservations();
+                        }).catch(err => {
+                            console.error("Error deleting client:", err);
+                            alert("Failed to delete client.");
+                        });
+                    };
+
+                    $scope.FilterClients = function () {
+                        var query = $scope.searchText && $scope.searchText.trim();
+                        var typeParam = $scope.clientTypeSelector && $scope.clientTypeSelector.getData();
+
+                        var params = {};
+                        if (query) params.name = query;
+                        // Only include type filter if a type is actually selected (not the empty option)
+                        if (typeParam !== null && typeParam !== '') params.type = typeParam;
+
+                        if (Object.keys(params).length === 0) {
+                            loadClients();
+                            return;
+                        }
+
+                        $http.get('/api/clients/filter', { params: params }).then(res => {
+                            $scope.clients = res.data;
+                        }).catch(err => {
+                            console.error("Error filtering clients:", err);
+                            alert("Failed to filter clients.");
+                        });
+                    };
+
+                    // ... (Reserve/Unreserve functions unchanged) ...
+
+                    $scope.openReserveModal = function (client) {
+                        var modalInstance = $uibModal.open({
+                            templateUrl: 'reserveModal.html',
+                            controller: 'ReserveModalCtrl',
+                            resolve: {
+                                client: () => client,
+                                reservations: () => $scope.reservations
+                            }
+                        });
+                        modalInstance.result.then(phoneId => {
+                            var reservationData = { ClientId: client.Id, PhoneNumberId: phoneId };
+                            $http.post('/api/phonenumberreservations/reserve', reservationData).then(() => {
+                                alert("Phone reserved successfully!");
+                                loadReservations();
+                            }).catch(err => {
+                                console.error("Error reserving phone:", err);
+                                alert("Failed to reserve phone.");
+                            });
+                        });
+                    };
+
+                    $scope.openUnreserveModal = function (client) {
+                        $http.get('/api/phonenumberreservations/active/' + client.Id).then(res => {
+                            var activeReservations = res.data;
+                            if (activeReservations.length === 0) {
+                                alert("This client has no active reservations to unreserve.");
+                                return;
+                            }
+                            var modalInstance = $uibModal.open({
+                                templateUrl: 'unreserveModal.html',
+                                controller: 'UnreserveModalCtrl',
+                                resolve: {
+                                    client: () => client,
+                                    activeReservations: () => activeReservations
+                                }
+                            });
+                            modalInstance.result.then(reservationId => {
+                                $http.put('/api/phonenumberreservations/unreserve/' + reservationId).then(() => {
+                                    alert("Phone unreserved successfully!");
+                                    loadReservations();
+                                }).catch(err => {
+                                    console.error("Error unreserving phone:", err);
+                                    alert("Failed to unreserve phone.");
+                                });
+                            });
+                        });
+                    };
+                }])
+
+            // Client Modal Controller (Corrected Logic)
+            .controller('ModalInstanceCtrl', ['$scope', '$uibModalInstance', 'mode', 'client',
+                function ($scope, $uibModalInstance, mode, client) {
+                    $scope.mode = mode;
+                    $scope.client = client;
+
+                    // Ensure BirthDate is a Date object for the input[type="date"]
+                    if ($scope.client.Type == 0 && $scope.client.BirthDate) {
+                        $scope.client.BirthDate = new Date($scope.client.BirthDate);
+                    }
+
+                    // --- 18+ Age Validation Function ---
+                    function isAgeValid(birthDate) {
+                        if (!birthDate) return false;
+                        const minDate = new Date();
+                        minDate.setFullYear(minDate.getFullYear() - 18);
+                        // True if birthDate is less than or equal to the date 18 years ago (i.e., client is 18+)
+                        return new Date(birthDate) <= minDate;
+                    }
+                    // ------------------------------------
+
+                    // Triggered when client type changes.
+
+                    $scope.onTypeChange = function () {
+                        // Clear birth date if switching to Organization
+                        if ($scope.client.Type == 1) {
+                            $scope.client.BirthDate = null;
+                        }
+                        // The $watch below handles the actual validation update
+                    };
+
+                    // --- BASIC VALIDATION METHOD: Watch for changes to Type or BirthDate ---
+                    // This watches the models and updates the form's validity for 'ageInvalid'
+                    $scope.$watchGroup(['client.Type', 'client.BirthDate'], function (newValues, oldValues) {
+                        // Ensure the form and control exist before setting validity
+                        if (!$scope.clientForm || !$scope.clientForm.birthDate) {
+                            return;
+                        }
+
+                        const type = newValues[0];
+                        const birthDate = newValues[1];
+
+                        if (type == 0 && birthDate) {
+                            // If Individual and date is set, check age validity
+                            const valid = isAgeValid(birthDate);
+                            $scope.clientForm.birthDate.$setValidity('ageInvalid', valid);
+                        } else {
+                            // If Organization or no date set, mark age validation as always valid
+                            $scope.clientForm.birthDate.$setValidity('ageInvalid', true);
+                        }
+                    });
+                    // ------------------------------------------------------------------------
+
+                    // CORRECTED save function tied to ng-submit
+                    $scope.save = function () {
+                        // Manually set submitted flag to show error messages
+                        $scope.clientForm.$submitted = true;
+
+                        // Age validation relies on $watchGroup to set validity before this check.
+
+                        if ($scope.clientForm.$valid) {
+                            // If the form is valid, close and pass the client object
+                            $uibModalInstance.close($scope.client);
+                        }
+                        // If invalid, the submission is blocked, and error messages are displayed due to $submitted flag
+                    };
+
+                    $scope.cancel = () => $uibModalInstance.dismiss('cancel');
+                }])
+
+            // Reserve Modal Controller
+            .controller('ReserveModalCtrl', ['$scope', '$uibModalInstance', '$http', 'client', 'reservations',
+                function ($scope, $uibModalInstance, $http, client, reservations) {
+                    $scope.client = client;
+                    $scope.reservation = { PhoneId: null };
+
+                    // Get available phones
+                    $http.get('/api/phone').then(res => {
+                        const reservedPhoneIds = reservations
+                            .filter(r => !r.EED)
+                            .map(r => r.PhoneNumberId);
+
+                        $scope.phones = res.data.filter(p => !reservedPhoneIds.includes(p.Id));
+                    });
+
+                    $scope.reserve = function () {
+                        $scope.reserveForm.$submitted = true;
+                        if ($scope.reserveForm.$valid) {
+                            $uibModalInstance.close($scope.reservation.PhoneId);
+                        }
+                    };
+
+                    $scope.cancel = () => $uibModalInstance.dismiss('cancel');
+                }])
+
+            // Unreserve Modal Controller
+            .controller('UnreserveModalCtrl', ['$scope', '$uibModalInstance', 'client', 'activeReservations',
+                function ($scope, $uibModalInstance, client, activeReservations) {
+                    $scope.client = client;
+                    $scope.activeReservations = activeReservations;
+                    $scope.reservation = { Id: null };
+
+                    $scope.unreserve = function () {
+                        if ($scope.reservation.Id) {
+                            $uibModalInstance.close($scope.reservation.Id);
+                        }
+                    };
+                    $scope.cancel = () => $uibModalInstance.dismiss('cancel');
+                }])
+
+            // Client Type Selector Directive (kept for Search functionality)
+            .directive('clientTypeSelector', function () {
+                return {
+                    restrict: 'E',
+                    scope: {
+                        selectedId: '=',
+                        onReady: '&'
+                    },
+                    template: `
+                                <select class="form-control" ng-model="selectedId" ng-options="t.value as t.label for t in types">
+                                    <option value="">-- Select Type --</option>
+                                    <option value="0">Individual</option>
+                                    <option value="1">Organization</option>
+                                </select>
+                            `,
+                    link: function (scope) {
+                        scope.types = [
+                            { value: 0, label: 'Individual' },
+                            { value: 1, label: 'Organization' }
+                        ];
+                        if (scope.selectedId === undefined || scope.selectedId === null) {
+                            scope.selectedId = '';
+                        }
+                        scope.onReady({ api: { getData: () => scope.selectedId, setData: id => scope.selectedId = id } });
+                    }
+                };
+            });
+    </script>
+</body>
+</html>

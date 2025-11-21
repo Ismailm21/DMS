@@ -1,0 +1,161 @@
+﻿
+@model task5_vanrise.Models.PhoneNumberReservation
+
+@{
+    ViewBag.Title = " ReservationView ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html ng-app="reservationApp">
+<head>
+    <meta charset="utf-8" />
+    <title>Phone Reservations</title>
+
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-bootstrap/0.14.3/ui-bootstrap-tpls.min.js"></script>
+
+    <style>
+        body {
+            padding: 30px;
+        }
+
+        .modal-body input, .modal-body select {
+            margin-bottom: 10px;
+        }
+
+        table th, table td {
+            text-align: center;
+        }
+    </style>
+</head>
+<body ng-controller="ReservationController" class="container">
+
+    <h2 class="text-center"> Phone Number Reservations</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Reservation ID</th>
+                <th>Client Name</th>
+                <th>Phone Number</th>
+                <th>Begin Date</th>
+                <th>End Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="r in reservations">
+                <td>{{ r.Id }}</td>
+                <td>{{ getClientName(r.ClientId) }}</td>
+                <td>{{ r.Phone }}</td>
+                <td>{{ r.BED | date:'yyyy-MM-dd HH:mm' }}</td>
+                <td>{{ r.EED ? (r.EED | date:'yyyy-MM-dd HH:mm') : 'Active' }}</td>
+                <td>
+                    <button class="btn btn-danger btn-sm"
+                            ng-if="!r.EED"
+                            ng-click="unreserve(r.Id)">
+                        Unreserve
+                    </button>
+                    <span ng-if="r.EED">Completed</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+
+
+
+    <script>
+        var app = angular.module("reservationApp", ['ui.bootstrap']);
+
+        app.controller("ReservationController", function ($scope, $http, $uibModal) {
+
+            $scope.reservations = [];
+            $scope.phones = [];
+            $scope.newReservation = {};
+            $scope.clients = [];
+
+            $scope.loadClients = function () {
+                // NOTE: Assuming your API for clients is /api/client or similar
+                $http.get('/api/clients/clients').then(function (res) {
+                    $scope.clients = res.data;
+                    // Once clients are loaded, load reservations
+                    $scope.loadReservations();
+                });
+            };
+
+            $scope.getClientName = function (clientId) {
+                if (!$scope.clients || !clientId) {
+                    return 'Loading...';
+                }
+                var client = $scope.clients.find(c => c.Id === clientId);
+                // Assuming your client model has a 'Name' property
+                return client ? client.Name : 'Client Not Found';
+            };
+            // Load Reservations
+            $scope.loadReservations = function () {
+                $http.get('/api/phonenumberreservations').then(function (res) {
+                    $scope.reservations = res.data.map(function (r) {
+                        return {
+                            Id: r.Id,
+                            ClientId: r.ClientId,
+                            PhoneNumberId: r.PhoneNumberId,
+                            Phone: r.Phone,
+                            BED: new Date(r.BED),
+                            EED: r.EED ? new Date(r.EED) : null
+                        };
+                    });
+                });
+            };
+
+            // Open Reserve Modal
+            $scope.openReserveModal = function () {
+                $http.get('/api/phone').then(function (res) {
+                    var reservedPhoneIds = $scope.reservations.map(r => r.PhoneNumberId);
+                    $scope.phones = res.data.filter(p => !reservedPhoneIds.includes(p.Id));
+                });
+
+                $scope.newReservation = {};
+                var modalInstance = $uibModal.open({
+                    templateUrl: 'reserveModal.html',
+                    scope: $scope
+                });
+            };
+
+            // Reserve Phone
+            $scope.reserve = function () {
+                if (!$scope.newReservation.ClientId || !$scope.newReservation.PhoneNumberId) {
+                    alert("Please provide Client ID and Phone.");
+                    return;
+                }
+
+                var payload = {
+                    ClientId: $scope.newReservation.ClientId,
+                    PhoneNumberId: $scope.newReservation.PhoneNumberId
+                };
+
+                $http.post('/api/phonenumberreservations/add', payload).then(function () {
+                    $scope.loadReservations();
+                    $uibModal.close();
+                });
+            };
+
+            $scope.cancel = () => $uibModal.close();
+
+            // Unreserve Phone
+            $scope.unreserve = function (id) {
+                $http.put('/api/phonenumberreservations/unreserve/' + id).then(function () {
+                    $scope.loadReservations();
+                });
+            };
+
+            // Initial Load
+            $scope.loadReservations();
+            $scope.loadClients();
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+
+    <style>
+        .logout {
+            padding-left: 110px;
+            color:red;
+            font-weight: bold;
+            opacity: 1;
+        }
+    </style>
+
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+           
+            @Html.ActionLink("Reservations Application", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+           
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li style="margin-right: 15px;">@Html.ActionLink("Devices", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li style="margin-right: 15px;">@Html.ActionLink("Clients", "ClientView", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li style="margin-right: 15px;">@Html.ActionLink("Phone Numbers", "PhoneView", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li style="margin-right: 15px;">@Html.ActionLink("Reserve Phone Number", "ReservationView", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li style="margin-right: 15px;">@Html.ActionLink("Clients Types", "ClientTypesView", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li style="margin-right: 15px;">@Html.ActionLink("Phone Reports", "PhoneReportsView", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                </ul>
+                <ul class="navbar-nav ms-auto logout ">
+                    <li>
+                        <a href="#" class="nav-link logout" onclick="logoutFromApi(event)">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+    <script>
+        function logoutFromApi(event) {
+            event.preventDefault();
+            console.log("Logout button clicked. Starting POST request."); // <--- ADD THIS LINE
+
+            $.post("/api/auth/Logout")
+                .always(function () {
+                    console.log("API POST finished. Redirecting now."); // <--- ADD THIS LINE
+                    window.location.href = '/Auth/Login';
+                });
+        }
+    </script>
+</body>
+</html>

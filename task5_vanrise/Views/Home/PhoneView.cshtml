@@ -1,0 +1,249 @@
+﻿
+@model task5_vanrise.Models.Phone
+
+@{
+    ViewBag.Title = "Phone Page";
+
+}
+<!DOCTYPE html>
+<html lang="en" ng-app="phoneApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Phone Management</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <!-- AngularJS 1.4.8 -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+
+    <!-- UI Bootstrap -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-bootstrap/0.14.3/ui-bootstrap-tpls.min.js"></script>
+
+    <style>
+        body {
+            padding: 30px;
+        }
+
+        .modal-body input, .modal-body select {
+            margin-bottom: 10px;
+        }
+
+        table th, table td {
+            text-align: center;
+        }
+
+        .search-box {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body ng-controller="PhonesCtrl">
+    <div class="container">
+        <h2 class="text-center">Phone Number Management</h2>
+
+        <!-- Filter Row -->
+        <div class="row search-box">
+            <div class="col-sm-4">
+                <input type="text" class="form-control"
+                       placeholder="Search by number..."
+                       ng-model="searchText">
+            </div>
+
+
+            <div class="col-sm-3">
+                <!-- OLD DEVICE SELECTOR -->
+                <!--
+        <select class="form-control" ng-model="searchDeviceId">
+            <option value="">-- Select Device --</option>
+            <option ng-repeat="d in devices" value="{{d.Id}}">{{d.Name}}</option>
+        </select>
+        -->
+                <!-- NEW DEVICE SELECTOR DIRECTIVE -->
+                <device-selector selected-id="searchDeviceId"
+                                 on-ready="deviceSelector = api">
+                </device-selector>
+            </div>
+
+            <div class="col-sm-2">
+                <button class="btn btn-primary" ng-click="filterPhones()">Search</button>
+            </div>
+            <div class="col-sm-2">
+                <button class="btn btn-primary" ng-click="openModal('add')">Add Phone</button>
+
+            </div>
+        </div>
+        
+
+        <!-- Table -->
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Number</th>
+                    <th>Device</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="p in phones">
+                    <td>{{p.Id}}</td>
+                    <td>{{p.Number}}</td>
+                    <td>{{getDeviceName(p.DeviceId)}}</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" ng-click="openModal('edit', p)">Edit</button>
+                        <button class="btn btn-sm btn-danger" ng-click="deletePhone(p.Id)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- Phone Modal template -->
+    <script type="text/ng-template" id="phoneModal.html">
+        <div class="modal-header">
+            <h3 class="modal-title">{{mode === 'add' ? 'Add Phone' : 'Edit Phone'}}</h3>
+        </div>
+        <div class="modal-body">
+            <label>Number</label>
+            <input type="text" class="form-control" ng-model="phone.Number" placeholder="Phone number">
+
+            <label>Device</label>
+            <!-- OLD DEVICE SELECTION -->
+            <!--
+            <div class="input-group">
+                <input type="text" class="form-control" ng-model="phone.DeviceName" placeholder="Select a device" readonly>
+                <span class="input-group-btn">
+                    <button class="btn btn-default" type="button" ng-click="openDeviceModal()">Select</button>
+                </span>
+            </div>
+            -->
+            <!-- NEW DEVICE SELECTOR DIRECTIVE -->
+            <device-selector selected-id="phone.DeviceId"
+                             on-ready="deviceSelector = api">
+            </device-selector>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" ng-click="save()">
+                {{mode === 'add' ? 'Add' : 'Save'}}
+            </button>
+        </div>
+    </script>
+
+    <script>
+        angular.module('phoneApp', ['ui.bootstrap'])
+            .controller('PhonesCtrl', ['$scope', '$http', '$uibModal',
+                function ($scope, $http, $uibModal) {
+                    $scope.phones = [];
+                    $scope.devices = [];
+
+                    function loadData() {
+                        // Load phones
+                        $http.get('/api/phone').then(function (res) { $scope.phones = res.data; });
+                        // Load devices
+                        $http.get('/api/devices').then(function (res) { $scope.devices = res.data; });
+                    }
+                    loadData();
+
+                    $scope.getDeviceName = function (id) {
+                        var device = $scope.devices.find(d => d.Id === id);
+                        return device ? device.Name : 'Unknown';
+                    };
+
+                    // ---------- Modal ----------
+                    $scope.openModal = function (mode, phone) {
+                        var modalInstance = $uibModal.open({
+                            templateUrl: 'phoneModal.html',
+                            controller: 'ModalInstanceCtrl',
+                            resolve: {
+                                mode: function () { return mode; },
+                                phone: function () {
+                                    var phoneToEdit = angular.copy(phone || { Number: '', DeviceId: 0 });
+                                    if (phoneToEdit.DeviceId > 0) {
+                                        var device = $scope.devices.find(d => d.Id === phoneToEdit.DeviceId);
+                                        if (device) phoneToEdit.DeviceName = device.Name;
+                                    }
+                                    return phoneToEdit;
+                                },
+                                devices: function () { return $scope.devices; }
+                            }
+                        });
+
+                        modalInstance.result.then(function (result) {
+                            if (mode === 'add') {
+                                $http.post('/api/phone/add', result).then(function (res) { $scope.phones.push(res.data); });
+                            } else if (mode === 'edit') {
+                                $http.put('/api/phone/edit/' + result.Id, result).then(function () {
+                                    var p = $scope.phones.find(x => x.Id === result.Id);
+                                    if (p) { p.Number = result.Number; p.DeviceId = result.DeviceId; }
+                                });
+                            }
+                        });
+                    };
+
+                    // ---------- Delete ----------
+                    $scope.deletePhone = function (id) {
+                        $http.delete('/api/phone/delete/' + id).then(function () {
+                            $scope.phones = $scope.phones.filter(p => p.Id !== id);
+                        });
+                    };
+
+                    // ---------- Filter ----------
+                    $scope.filterPhones = function () {
+                        var query = $scope.searchText && $scope.searchText.trim();
+                        var deviceIdParam = $scope.searchDeviceId !== '' ? parseInt($scope.searchDeviceId) : null;
+
+                        var params = {};
+                        if (query) params.number = query;
+                        if (deviceIdParam !== null) params.deviceId = deviceIdParam;
+
+                        if (!query && deviceIdParam === null) { loadData(); return; }
+
+                        $http.get('/api/phone', { params: params }).then(function (res) {
+                            $scope.phones = res.data;
+                        }).catch(function (err) {
+                            console.error("Error filtering phones:", err);
+                        });
+                    };
+                }])
+
+            // Modal controller
+            .controller('ModalInstanceCtrl', ['$scope', '$uibModalInstance', 'mode', 'phone', 'devices',
+                function ($scope, $uibModalInstance, mode, phone, devices) {
+                    $scope.mode = mode;
+                    $scope.phone = phone;
+                    $scope.devices = devices;
+
+                    $scope.save = function () {
+                        if ($scope.phone.Number && $scope.phone.Number.trim() !== '') {
+                            $uibModalInstance.close($scope.phone);
+                        }
+                    };
+                    $scope.cancel = function () { $uibModalInstance.dismiss('cancel'); };
+                }])
+
+
+            .directive('deviceSelector', ['$http', function ($http) {
+                return {
+                    restrict: 'E',
+                    scope: { selectedId: '=', onReady: '&' },
+                    template: `
+                                    <select class="form-control" ng-model="selectedId"
+                                            ng-options="d.Id as d.Name for d in devices">
+                                        <option value="">-- Select Device --</option>
+                                    </select>
+                                `,
+                    link: function (scope) {
+                        scope.devices = [];
+                        $http.get('/api/devices').then(function (res) { scope.devices = res.data; });
+
+
+                        var api = { getData: function () { return scope.selectedId; } };
+                        scope.onReady({ api: api });
+                    }
+                };
+            }]);
+    </script>
+</body>
+</html>
+

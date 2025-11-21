@@ -1,0 +1,175 @@
+﻿@{
+    ViewBag.Title = "Phone Numbers Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Phone Numbers Report</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            padding: 30px;
+        }
+
+        table th, table td {
+            text-align: center;
+        }
+
+        .filter-box {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+            .filter-box select {
+                width: 220px;
+                display: inline-block;
+                margin-right: 20px;
+            }
+
+        h2 {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body class="container">
+
+    <h2 class="text-center">Phone Numbers Report</h2>
+
+    <div class="filter-box">
+        <select id="deviceFilter" class="form-control">
+            <option value="">-- All Devices --</option>
+        </select>
+
+        <select id="statusFilter" class="form-control">
+            <option value="">All</option>
+            <option value="Reserved">Reserved</option>
+            <option value="Unreserved">Unreserved</option>
+        </select>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Device Name</th>
+                <th>Phone Number Status</th>
+                <th># of Phone Numbers</th>
+            </tr>
+        </thead>
+        <tbody id="reportBody">
+        </tbody>
+    </table>
+
+    <script>
+        $(document).ready(function () {
+            const reportBody = $('#reportBody');
+            const deviceFilter = $('#deviceFilter');
+            const statusFilter = $('#statusFilter');
+            const deviceMap = {}; // To store DeviceName -> DeviceId mapping
+
+            // --- Event Handlers ---
+            // Trigger report reload when filters change
+            deviceFilter.on('change', loadReport);
+            statusFilter.on('change', loadReport);
+
+            // --- Data Loading Functions ---
+
+            // 1. Load Devices for Dropdown
+            function loadDevices() {
+                // Assuming an API endpoint /api/devices exists to get device list
+                $.ajax({
+                    url: "/api/devices",
+                    method: "GET"
+                })
+                    .done(function (devices) {
+                        // Populate dropdown and build map
+                        devices.forEach(function (d) {
+                            const deviceId = d.Id || d.id;
+                            const deviceName = d.Name || d.name;
+
+                            if (deviceId && deviceName) {
+                                deviceMap[deviceName] = deviceId; // Map Name to ID
+                                deviceFilter.append(`<option value="${deviceName}">${deviceName}</option>`);
+                            }
+                        });
+                        // After loading devices, load the main report for the first time
+                        loadReport();
+                    })
+                    .fail(function (jqXHR) {
+                        console.error("Failed to load devices:", jqXHR);
+                        // Still attempt to load the report if device list fails
+                        loadReport();
+                    });
+            }
+
+            // 2. Load Report Data from the Server API
+            function loadReport() {
+                const selectedDeviceName = deviceFilter.val();
+                const selectedStatus = statusFilter.val();
+                let deviceId = null;
+
+                // 🌟 Core Logic: Translate selected Name back into the API's required ID
+                if (selectedDeviceName && deviceMap[selectedDeviceName]) {
+                    deviceId = deviceMap[selectedDeviceName];
+                }
+
+                // Build query parameters
+                const params = {};
+                if (deviceId) {
+                    params.deviceId = deviceId;
+                }
+                if (selectedStatus) {
+                    // Status matches what the API expects (Reserved or Unreserved)
+                    params.status = selectedStatus;
+                }
+
+                // Show loading state
+                reportBody.html('<tr><td colspan="3">Loading report data...</td></tr>');
+
+                $.ajax({
+                    url: "/api/reports/phoneNumbersStatus",
+                    method: "GET",
+                    data: params
+                })
+                    .done(function (data) {
+                        renderReport(data);
+                    })
+                    .fail(function (jqXHR, textStatus, errorThrown) {
+                        reportBody.html(`<tr><td colspan="3" class="text-danger">Error loading report: ${errorThrown}</td></tr>`);
+                        console.error("API call failed:", jqXHR.responseText);
+                    });
+            }
+
+            // 3. Render the Data
+            function renderReport(data) {
+                if (!data || data.length === 0) {
+                    reportBody.html('<tr><td colspan="3">No records found matching filters.</td></tr>');
+                    return;
+                }
+
+                let html = '';
+                data.forEach(function (item) {
+                    // Property names match the anonymous type returned by the C# controller
+                    html += `
+                            <tr>
+                                <td>${item.Device}</td>
+                                <td>${item.Status}</td>
+                                <td>${item.Count}</td>
+                            </tr>
+                        `;
+                });
+                reportBody.html(html);
+            }
+
+            // Initial startup
+            loadDevices();
+        });
+    </script>
+</body>
+</html>

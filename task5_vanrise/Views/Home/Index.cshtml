@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html lang="en" ng-app="deviceApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Devices App - Task 2 (Auto-Increment ID)</title>
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+<!-- AngularJS 1.4.8 -->
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+<!-- UI Bootstrap 0.14.3 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-bootstrap/0.14.3/ui-bootstrap-tpls.min.js"></script>
+
+    <style>
+        body {
+            padding: 30px;
+        }
+
+        .modal-body input {
+            margin-bottom: 10px;
+        }
+
+        table th, table td {
+            text-align: center;
+        }
+
+        .search-box {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body ng-controller="DevicesCtrl">
+    <div class="container">
+        <h2 class="text-center">Device Management</h2>
+
+
+
+        <table class="table table-bordered table-striped" style="margin-top:15px;">
+            <div class="row" style="margin-bottom:15px;">
+                <div class="col-sm-4">
+                    <input type="text"
+                           class="form-control"
+                           placeholder="Search by name..."
+                           ng-model="searchText">
+                </div>
+                <div class="col-sm-2">
+                    <button class="btn btn-info" ng-click="filterDevices()">
+                        Search
+                    </button>
+
+                </div>
+                <div class="col-sm-3">
+
+                    <!-- Add Button -->
+                    <button class="btn btn-primary" ng-click="openModal('add')">Add Device</button>
+
+                </div>
+
+            </div>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="device in devices">
+                    <td>{{device.Id}}</td>
+                    <td>{{device.Name}}</td>
+                    <td>
+                        <button class="btn btn-sm btn-info"
+                                ng-click="openModal('edit', device)">
+                            Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger"
+                                ng-click="deleteDevice(device.Id)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</div>
+<!-- Modal template -->
+<script type="text/ng-template" id="deviceModal.html">
+        <div class="modal-header">
+            <h3 class="modal-title">{{mode === 'add' ? 'Add Device' : 'Edit Device'}}</h3>
+        </div>
+        <div class="modal-body">
+            <label>Name</label>
+            <input type="text" class="form-control" ng-model="device.Name" placeholder="Device name">
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" ng-click="save()">
+                {{mode === 'add' ? 'Add' : 'Save'}}
+            </button>
+            <button class="btn btn-default" ng-click="cancel()">Cancel</button>
+        </div>
+    </script>
+    <script>
+        angular.module('deviceApp', ['ui.bootstrap'])
+
+            .controller('DevicesCtrl', ['$scope', '$http', '$uibModal',
+                function ($scope, $http, $uibModal) {
+
+                    $scope.devices = [];
+
+                    // load all devices
+                    function loadDevices() {
+                        $http.get('/api/devices')
+                            .then(function (res) { $scope.devices = res.data; });
+                    }
+                    loadDevices();
+
+                    // ---------- Modal for Add / Edit ----------
+                    $scope.openModal = function (mode, device) {
+                        var modalInstance = $uibModal.open({
+                            templateUrl: 'deviceModal.html',
+                            controller: 'ModalInstanceCtrl',
+                            resolve: {
+                                mode: function () { return mode; },
+                                device: function () {
+                                    // deep copy to avoid changing the list before save
+                                    return angular.copy(device || { Name: '' });
+                                }
+                            }
+                        });
+
+                        modalInstance.result.then(function (result) {
+                            if (mode === 'add') {
+                                // POST: api/devices/add
+                                $http.post('/api/devices/add', { Name: result.Name })
+                                    .then(function (res) { $scope.devices.push(res.data); });
+                            } else if (mode === 'edit') {
+                                // PUT: api/devices/{id}
+                                $http.put('/api/devices/' + result.Id, { Name: result.Name })
+                                    .then(function () {
+                                        // update the local list
+                                        var d = $scope.devices.find(x => x.Id === result.Id);
+                                        if (d) d.Name = result.Name;
+                                    });
+                            }
+                        });
+                    };
+
+                    // --------- Delete ---------
+                    $scope.deleteDevice = function (id) {
+                        //if (!confirm('Delete this device?')) return;
+                        $http.delete('/api/devices/' + id)
+                            .then(function () {
+                                $scope.devices = $scope.devices.filter(d => d.Id !== id);
+                            });
+                    };
+
+                    // --- Filter / Search ---
+                    $scope.filterDevices = function () {
+                        var query = $scope.searchText && $scope.searchText.trim();
+                        if (!query) { loadDevices(); return; }
+
+                        $http.get('/api/devices/filter', { params: { name: query } })
+                            .then(function (res) {
+                                $scope.devices = res.data;
+                            })
+                            .catch(function (err) {
+                                console.error("Error filtering devices:", err);
+                                alert("Failed to filter devices");
+                            });
+                    };
+
+                }])
+
+            // Modal controller
+            .controller('ModalInstanceCtrl', ['$scope', '$uibModalInstance', 'mode', 'device',
+                function ($scope, $uibModalInstance, mode, device) {
+                    $scope.mode = mode;
+                    $scope.device = device;
+
+                    $scope.save = function () {
+                        if ($scope.device.Name && $scope.device.Name.trim() !== '') {
+                            $uibModalInstance.close($scope.device);
+                        }
+                    };
+                    $scope.cancel = function () { $uibModalInstance.dismiss('cancel'); };
+                }]);
+    </script>
+    </body>
+
+</html>

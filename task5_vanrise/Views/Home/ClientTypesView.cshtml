@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = "Clients Per Type";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html ng-app="clientApp">
+<head>
+    <meta charset="utf-8" />
+    <title>Clients Per Type</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        body {
+            padding: 30px;
+        }
+
+        table th, table td {
+            text-align: center;
+        }
+
+        .filter-box {
+            margin-bottom: 20px;
+            text-align: left; /* align filter to the left */
+        }
+
+            .filter-box select {
+                width: 220px;
+                display: inline-block;
+            }
+    </style>
+</head>
+<body ng-controller="ClientReportCtrl" class="container">
+
+    <h2 class="text-center">Number of Clients Per Type</h2>
+
+    <!-- Filter Dropdown (aligned left, visible placeholder) -->
+    <div class="filter-box">
+        <select class="form-control"
+                ng-model="selectedType"
+                ng-options="item.TypeName as item.TypeName for item in clientsData
+">
+            <option value="" disabled selected>-- Filter by Type --</option>
+        </select>
+    </div>
+
+    <!-- Table -->
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>No. of Clients</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="item in filteredClients()">
+                <td>{{ item.TypeName }}</td>
+                <td>{{ item.Count }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        var app = angular.module("clientApp", []);
+
+        app.controller("ClientReportCtrl", function ($scope, $http) {
+            $scope.clientsData = [];
+            $scope.selectedType = null; // important for placeholder to show
+
+            // Map DB values (0/1) to readable text
+            function mapType(typeValue) {
+                if (typeValue === 0 || typeValue === "0") return "Individual";
+                if (typeValue === 1 || typeValue === "1") return "Organization";
+                return "Unknown";
+            }
+
+            // Load clients and group by type
+            $http.get("/api/clients/clients").then(function (res) {
+                var grouped = {};
+                res.data.forEach(function (c) {
+                    var typeName = mapType(c.Type);
+                    grouped[typeName] = (grouped[typeName] || 0) + 1;
+                });
+
+                $scope.clientsData = Object.keys(grouped).map(function (key) {
+                    return { TypeName: key, Count: grouped[key] };
+                });
+            });
+
+            // Filter based on selected type
+            $scope.filteredClients = function () {
+                if (!$scope.selectedType) {
+                    return $scope.clientsData;
+                }
+                return $scope.clientsData.filter(function (item) {
+                    return item.TypeName === $scope.selectedType;
+                });
+            };
+        });
+    </script>
+</body>
+</html>
